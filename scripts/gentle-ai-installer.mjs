@@ -30,7 +30,7 @@ const WINDOWS_SYSTEM_ROOT = "C:\\Windows";
 // version check below) derives from this constant instead of repeating the
 // literal, so a pin bump cannot leave a stale copy behind. See
 // scripts/install-gentle-ai.mjs for the incident that motivated this.
-export const INSTALLER_VERSION = "2.2.3";
+export const INSTALLER_VERSION = "2.3.0";
 export const RELEASE_BASE_URL = `https://github.com/Gentleman-Programming/gentle-ai/releases/download/v${INSTALLER_VERSION}/`;
 export const GENTLE_AI_INSTALL_METHOD = Object.freeze({
 	SIGNED_RELEASE_ASSET: "signed-release-asset",
@@ -39,9 +39,9 @@ export const GENTLE_AI_INSTALL_METHOD = Object.freeze({
 export const GENTLE_AI_WINDOWS_SOURCE_PACKAGE_PATH = "github.com/gentleman-programming/gentle-ai/v2/cmd/gentle-ai";
 export const GENTLE_AI_WINDOWS_SOURCE_MODULE = "github.com/gentleman-programming/gentle-ai/v2";
 export const GENTLE_AI_WINDOWS_SOURCE_TAG = `v${INSTALLER_VERSION}`;
-// `go mod download -json github.com/gentleman-programming/gentle-ai/v2@v2.2.3`
+// `go mod download -json github.com/gentleman-programming/gentle-ai/v2@v2.3.0`
 // with GOSUMDB=sum.golang.org reports this exact module SumDB checksum.
-export const GENTLE_AI_WINDOWS_SOURCE_MODULE_CHECKSUM = "h1:GWFPqNIgPDv82BiCceWQBV6p9VKbFm51W//sKTKNn5c=";
+export const GENTLE_AI_WINDOWS_SOURCE_MODULE_CHECKSUM = "h1:AkbI7YcRbX6CczX654e3EwPt/XPfGED+7Cb6itxvVZA=";
 export const GENTLE_AI_WINDOWS_SOURCE_PACKAGE = `${GENTLE_AI_WINDOWS_SOURCE_PACKAGE_PATH}@${GENTLE_AI_WINDOWS_SOURCE_TAG}`;
 export const GENTLE_AI_WINDOWS_MINIMUM_GO_VERSION = "1.25.10";
 export const GENTLE_AI_GO_TOOLCHAIN_UNAVAILABLE_CODE = "GENTLE_AI_GO_TOOLCHAIN_UNAVAILABLE";
@@ -60,7 +60,7 @@ export class GentleAiInstallerError extends Error {
 // Sentinel used while a re-pinned gentle-ai release is not yet published. A
 // sentinel digest can never match a real SHA-256, so installation fails closed,
 // and verify-package-files.mjs refuses to pack/publish while any digest below
-// still holds it. The v2.2.3 digests are pinned from the published release:
+// still holds it. The v2.3.0 digests are pinned from the published release:
 // archive sha256 values verified against the minisign-signed checksums.txt and
 // freshly computed hashes; binary sha256 values computed from the extracted
 // executables.
@@ -71,15 +71,15 @@ function asset(name, sha256, binarySha256, executable) {
 }
 
 // Windows is absent from signed release archives on purpose. gentle-ai stopped
-// distributing unsigned Windows builds in c4b764d0, so v2.2.3 publishes signed
+// distributing unsigned Windows builds in c4b764d0, so v2.3.0 publishes signed
 // Darwin/Linux archives only. Windows x64/arm64 uses the separately verified
 // exact-tag Go SumDB source-build path below; restore archive rows only when
 // upstream ships signed Windows assets.
 export const GENTLE_AI_RELEASE_ASSETS = Object.freeze({
-	"darwin/amd64": asset("gentle-ai_2.2.3_darwin_amd64.tar.gz", "1622e283d53192aaa195ca2a7c6f63d41475dcdadda1949fac248015081c88ca", "f3505695bd135dfdcc64adfeb3385f3aea40033a7c3c02a7b387a26bc10b4a39", "gentle-ai"),
-	"darwin/arm64": asset("gentle-ai_2.2.3_darwin_arm64.tar.gz", "28517e136df6208e0225c51ffc986cb65af1f4fc6e6b173ddc4d0f2d0e402a30", "638a7ef64fa5d2657cbe52fc0a033a5f6ddfce190961e845042ef166f116c70f", "gentle-ai"),
-	"linux/amd64": asset("gentle-ai_2.2.3_linux_amd64.tar.gz", "8ef700fb4d8e097f98a70cbb53edaa854ee39c09c0a998c53866b93c45b51d36", "5af38452caf057215628e0f0c8cb87647b0f0a1506feacc39a3f487d6471b7cc", "gentle-ai"),
-	"linux/arm64": asset("gentle-ai_2.2.3_linux_arm64.tar.gz", "9f4eba7184d2b70e05685e99ffbf2ad4e8df3d8f64519043f08d0bbe5e93d399", "48f55abf9347e9db191469b1daf2265b4d267b3a61db3a548ae269f3407a4b9a", "gentle-ai"),
+	"darwin/amd64": asset("gentle-ai_2.3.0_darwin_amd64.tar.gz", "43c6abc29419511ac873997dec8b582b48e09d5ecdd7d675c9484ddc7207be38", "39ea263c00498f2dac618e9bf928e2d7b3bfefeec2be90a8c67d13052bc5b64b", "gentle-ai"),
+	"darwin/arm64": asset("gentle-ai_2.3.0_darwin_arm64.tar.gz", "6038732f74605a9af6d5e32df6ea682505cde1e9a3f08e1c9b91b51ca38a2b15", "40687fa70afb424b348cf9f217dd6a403d889b4f73879f60bf5d8e3ca8585781", "gentle-ai"),
+	"linux/amd64": asset("gentle-ai_2.3.0_linux_amd64.tar.gz", "899d3382c39c4095d7830def523e27a78aa94c410e63e36a7aa702a186f43f99", "da59acffad1af01781b4bd389808f66a8e013c0dcc45f003445de8cbff9c0198", "gentle-ai"),
+	"linux/arm64": asset("gentle-ai_2.3.0_linux_arm64.tar.gz", "d3385c41094b7a53cc4d96132b86822bcacd0cd06bb5b58ab2a592c45bb827d8", "c6696d2ff419fa790c67cd62119bd88385e70eaee9c80499e53f2db15fb1a3af", "gentle-ai"),
 });
 
 function upstreamArchitecture(architecture) {
